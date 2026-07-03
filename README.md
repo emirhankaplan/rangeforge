@@ -1,94 +1,237 @@
-# RangeForge — frontend slice (cinematic cyber-noir)
+<div align="center">
 
-> Learn-by-doing offensive **and** defensive security academy. Five Black Hat /
-> Gray Hat books → interactive lessons backed by runnable, network-isolated labs.
-> This repository is the **first vertical slice**: a runnable Next.js frontend
-> that realizes the Claude Design system and the MVP product surface from
-> [`../PROJECT_PROMPT.md`](../PROJECT_PROMPT.md).
+<img src="assets/banner.svg" alt="RangeForge — Learn-by-doing Offensive & Defensive Security Academy" width="100%"/>
 
+<br/>
+
+<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=21&duration=2600&pause=900&color=2BF0AE&center=true&vCenter=true&width=780&height=42&lines=Learn+by+doing+-+Attack+AND+Defend;5+offensive+books+into+interactive+labs;Scope-gated+-+Network-isolated+-+Defend-first;Concept+-+Do+-+Automate+-+Defend" alt="typing"/>
+
+<br/>
+
+[![Next.js](https://img.shields.io/badge/Next.js-14-000000?style=for-the-badge&logo=next.js&logoColor=white&labelColor=0A0D14)](https://nextjs.org)
+[![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?style=for-the-badge&logo=typescript&logoColor=white&labelColor=0A0D14)](https://www.typescriptlang.org)
+[![Tailwind](https://img.shields.io/badge/Tailwind-v3-38BDF8?style=for-the-badge&logo=tailwindcss&logoColor=white&labelColor=0A0D14)](https://tailwindcss.com)
+
+[![Labs](https://img.shields.io/badge/labs-network--isolated-2BF0AE?style=flat-square&labelColor=0A0D14)](#-güvenlik-duruşu)
+[![CTF](https://img.shields.io/badge/CTF-SHA--256%20flag-FFB454?style=flat-square&labelColor=0A0D14)](#-backend-api)
+[![FSRS](https://img.shields.io/badge/review-FSRS-B488FF?style=flat-square&labelColor=0A0D14)](#-mimari)
+[![Defend-first](https://img.shields.io/badge/pedagoji-Defend--first-34D0C4?style=flat-square&labelColor=0A0D14)](#-dört-adımlı-döngü)
+[![License](https://img.shields.io/badge/Lisans-Tüm%20Hakları%20Saklı-FF5C6C?style=flat-square&labelColor=0A0D14)](LICENSE)
+
+**Geliştirici:** [Emirhan Kaplan](https://github.com/emirhankaplan)
+
+</div>
+
+---
+
+## 🎯 Proje Nedir?
+
+**RangeForge**, "yaparak öğren" mantığıyla çalışan bir **saldırı _ve_ savunma güvenlik akademisidir.**
+Beş Black Hat / Gray Hat kitabı → çalıştırılabilir, **ağ-izole lab'larla** desteklenen interaktif
+derslere dönüşür. Her ofansif teknik, zorunlu bir **savunma (Defend)** adımıyla dengelenir.
+
+> Bu repo, ürünün **ilk dikey dilimidir (vertical slice):** cyber-noir tasarım sistemini ve MVP ürün
+> yüzeyini hayata geçiren, çalışır bir **Next.js frontend**'i + sunucu-taraflı güvenlik/derecelendirme
+> uygulayan **API route handler** katmanı (şimdilik mock).
+
+<table>
+<tr>
+<td width="150" valign="top" align="center">
+<img src="app/icon.svg" width="96" alt="RangeForge logo"/>
+<br/><sub><b>cyber-noir</b></sub>
+</td>
+<td valign="top">
+
+- 🧠 **7 öğrenme yolu** — Bash · Python · Go · C# · GraphQL · Web · Recon (diller-arası **skill-tree DAG**)
+- 🧪 **Ağ-izole lab'lar** — komutlar **kapsam kilitli** (scope-gated) çalışır; kitap-doğru çıktı üretir
+- 🎯 **CTF** — bayraklar **SHA-256 flagHash** eşitliğiyle derecelendirilir
+- 🔁 **FSRS** — aralıklı tekrar (spaced repetition) kuyruğu ile kalıcı öğrenme
+- ✦ **AI Mentor** — sunucu-taraflı, **üç katmanlı refusal stack** ile kapsam dışına çıkmayı reddeder
+- 🛡️ **Defend-first** — her saldırı adımının bir tespit/önleme karşılığı vardır
+
+</td>
+</tr>
+</table>
+
+---
+
+## 🖼️ Arayüz
+
+<div align="center">
+<img src="assets/screens.svg" alt="RangeForge ekranları — Dashboard (skill-tree, kapsam) ve Lesson-Lab (4-beat, scope-gated terminal)" width="100%"/>
+</div>
+
+---
+
+## 🔁 Dört Adımlı Döngü
+
+Her dersin çekirdeği, ofansif beceriyi kalıcı ve **etik** kılan dört-vuruşlu (four-beat) döngüdür:
+
+```mermaid
+flowchart LR
+    A["🧠 Concept<br/>kavramı öğren"] --> B["⌨️ Manual Do<br/>elle uygula"]
+    B --> C["🤖 Automate<br/>otomatikleştir"]
+    C --> D["🛡️ Defend<br/>tespit et &amp; savun"]
+    D -. "bir sonraki atom" .-> A
+
+    classDef off fill:#101422,stroke:#2bf0ae,stroke-width:2px,color:#e8edf7;
+    classDef def fill:#0c1f1d,stroke:#34d0c4,stroke-width:2px,color:#eafffb;
+    class A,B,C off;
+    class D def;
 ```
+
+---
+
+## 🗺️ Rotalar (frontend)
+
+| Route | Nedir |
+|---|---|
+| `/` | **Dashboard** — hero, gösterge paneli, 7 öğrenme yolu, diller-arası **skill-tree DAG**, CTF, **kapsam matrisi**, **FSRS** tekrar kuyruğu |
+| `/learn/a5-nuclei` | **Amiral Ders + Lab** — üç panelli, dört-vuruşlu döngü; interaktif lab terminali, notlu (graded) editör, Defend paneli, bağlamlı **Mentor** dock + hint ladder |
+| `/components` | Bileşen kütüphanesi — buton, chip, callout, animasyonlu terminal, **egress-denied** bloğu, CTF kartı, rozetler, **ethics gate**, durumlar |
+| `/tokens` | Tasarım-token referansı (renk / tipografi / hareket / boşluk / elevation) |
+
+---
+
+## ⚙️ Backend API
+
+Frontend, gerçek bir backend katmanıyla konuşur. **Uygulama (scope gate, refusal, grading) sunucu-taraflı
+çalışır.** Şu an mock — kimlik bilgisi gerekmez.
+
+| Endpoint | Amaç |
+|---|---|
+| `POST /api/lab/run` | Komut çalıştır — **sunucu-taraflı kapsam kilidi**; kitap-doğru çıktı stream'ler |
+| `POST /api/mentor` | Mentor ipucu — **üç katmanlı refusal stack** burada çalışır (mock yanıt) |
+| `POST /api/ctf/submit` | Bayrak derecelendirme — **SHA-256 flagHash** eşitliği |
+| `POST /api/grade` | Oracle harness — assertion/flag derecelendirme (normalize + küme-eşitliği) |
+| `POST /api/ethics/ack` | Yetki teyidi (EthicsGateAck) + bölgeye göre çözülen hukuki metin |
+| `GET /api/content/atoms/:id` | Atom + ders sun (oracleSpec **asla** istemciye sızmaz) |
+| `GET /api/health` | Liveness + backend duruşu |
+
+---
+
+## 🏗️ Mimari
+
+```mermaid
+flowchart TB
+    subgraph FE["🖥️ Frontend · Next.js 14 App Router"]
+        D["/ Dashboard"]:::c
+        L["/learn/:atom · 4-beat"]:::c
+        K["/components · /tokens"]:::c
+    end
+    subgraph API["⚙️ API Route Handlers · sunucu-taraflı uygulama"]
+        R1["POST /api/lab/run"]:::a
+        R2["POST /api/mentor"]:::a
+        R3["POST /api/ctf/submit · /api/grade"]:::a
+        R4["POST /api/ethics/ack"]:::a
+    end
+    subgraph LIB["📦 lib/"]
+        CT[("content model<br/>Book→Chapter→Lesson→Atom<br/>SkillNode · Lab · FSRS")]:::i
+        SF["safety.ts<br/>CIDR allowlist · checkScope"]:::d
+        MT["mentor.ts<br/>AI kontratı · scope-locked"]:::i
+        LB["lab.ts<br/>oracle grader (mock)"]:::i
+    end
+
+    FE --> API
+    R1 --> LB --> SF
+    R2 --> MT
+    R3 --> CT
+    R4 --> SF
+
+    classDef c fill:#101422,stroke:#2bf0ae,color:#e8edf7;
+    classDef a fill:#10141f,stroke:#3ad8ff,color:#dfeeff;
+    classDef i fill:#0d1120,stroke:#5b8cff,color:#dfe6ff;
+    classDef d fill:#0c1f1d,stroke:#34d0c4,color:#eafffb;
+```
+
+| Katman | İçerik |
+|---|---|
+| **Next.js 14 + TS + Tailwind v3** | Cyber-noir token sistemi `app/globals.css`'e birebir taşındı (CSS değişkenleri, dark + tam light paritesi, ambient fx, reduced-motion fallback) |
+| **`lib/content/`** | Tipli içerik modeli — `Book → Chapter → Lesson → Atom`, `SkillNode`, `Lab`, `CtfChallenge`, FSRS `SrsCard`. Seed: **Black Hat Bash Böl. 1–6.** Yeni kitap = yeni satır, şema değişmez |
+| **`lib/safety.ts`** | Güvenlik alt-katmanının frontend aynası: lab-CIDR allowlist + `checkScope()` → egress-denied etkileşimi. Gerçek uygulama sunucuda (tool-parametre allowlist + Cilium default-deny) |
+| **`lib/mentor.ts`** | Mentor istemci kontratı — kapsam dışına yönlendirmeyi reddeder |
+| **`lib/lab.ts`** | Lab orkestrasyon + oracle-grader kontratı; deterministik in-browser mock kitap-doğru çıktı stream'ler, exit code damgalar. `findTarget()` her "komut"tan önce kapsamı zorlar |
+
+---
+
+## 🛡️ Güvenlik Duruşu
+
+> İlk günden tasarıma gömülü — pasif referans değil, **aktif co-pilot.**
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant U as 🖥️ Öğrenci
+    participant API as ⚙️ /api/lab/run
+    participant S as 🔒 checkScope()
+    U->>API: komut · nuclei -u &lt;hedef&gt;
+    API->>S: hedef CIDR allowlist'te mi?
+    alt kapsam içinde · 172.16.10.0/24
+        S-->>API: ✓ izinli
+        API-->>U: kitap-doğru çıktı + exit code 0
+    else kapsam dışı · örn. 8.8.8.8
+        S-->>API: ✕ egress-denied
+        API-->>U: DENIED flash · Cilium default-deny
+    end
+```
+
+- ⚔️ Her ofansif atom **zorunlu Defend adımı** taşır (tespit/mitigasyon)
+- 🚧 **Ethics gate** — silahlandırma katmanını, yargı-bölgesine duyarlı hukuki metinle geçitler
+- ⛔ Kapsam dışı hedefler **görünür flash + `DENIED` damgasıyla** reddedilir
+- 🧪 **Gerçek host / kimlik / PII yok** — yalnızca kurgu **ACME** poligonu: `172.16.10.0/24`, `10.1.0.0/24` (`kpeterson` · `mrogers` · `jtorres`)
+
+---
+
+## 🚀 Çalıştırma
+
+```bash
 pnpm install
-pnpm dev        # http://localhost:3000
+pnpm dev          # http://localhost:3000
 pnpm build && pnpm start   # production
 pnpm typecheck
 ```
 
-## What's in this slice
+---
 
-| Route | What it is | Brief mapping |
-|---|---|---|
-| `/` | Dashboard — hero, instrument readout, 7 learning paths, cross-language **skill-tree DAG**, CTF, **coverage matrix**, **FSRS** review queue | §4, §9.1, §3.3, §5.4 |
-| `/learn/a5-nuclei` | **Flagship Lesson + Lab** — three-pane, four-beat loop (Concept → Manual Do → Automate → Defend) with an interactive lab terminal, a graded editor, a Defend pane, and the grounded **Mentor** dock + hint ladder | §5.1, §6, §8 |
-| `/components` | The component library (faithful React port of `components.html`) — buttons, chips, callouts, animated terminal, **egress-denied** block, CTF card, badges, **ethics gate**, states | design export |
-| `/tokens` | Design-token reference (color / type / motion / spacing / elevation) | design export |
+## 📁 Klasör Yapısı
 
-### Backend API (Next.js route handlers — `app/api/*`)
-
-The frontend talks to a real backend layer. Enforcement (scope gate, refusal,
-grading) runs **server-side**. Currently mocked — no credentials needed.
-
-| Endpoint | Purpose | Brief |
-|---|---|---|
-| `POST /api/lab/run` | Run a command — **scope-gated server-side** (the §8.4 enforcement point), streams book-accurate output | §7, §8.4 |
-| `POST /api/mentor` | Mentor hint — three-layer **refusal stack** runs here; model pinned to `claude-opus-4-8` (mocked answer for now) | §8 |
-| `POST /api/ctf/submit` | Flag grading by **SHA-256 flagHash** equality | §9.5 (1) |
-| `POST /api/grade` | Oracle harness — assertion/flag grading with normalization + set-equality | §9.5 (2/3) |
-| `POST /api/ethics/ack` | Authorization affirmation (EthicsGateAck) + region-resolved law | §12.2 |
-| `GET /api/content/atoms/:id` | Serve an atom + lesson (oracleSpec never leaked to client) | §11 |
-| `GET /api/health` | Liveness + backend posture | — |
-
-The lesson terminal, mentor dock, and CTF cards call these routes live. The
-mentor's live `claude-opus-4-8` call is one env var away — see the header note in
-`lib/server/mentor.ts` and `.env.example`.
-
-The original Claude Design HTML exports are preserved in
-[`_design-reference/`](./_design-reference) (excluded from the build) as the
-visual source of truth.
-
-## Architecture
-
-- **Next.js 14 (App Router) + TypeScript + Tailwind v3.** The cyber-noir token
-  system is ported verbatim into `app/globals.css` (CSS custom properties, dark
-  default + full light parity, ambient fx layers, reduced-motion fallbacks) and
-  mapped into `tailwind.config.ts`.
-- **`lib/content/`** — the typed content model (`Book → Chapter → Lesson → Atom`,
-  `SkillNode`, `Lab`, `CtfChallenge`, FSRS `SrsCard`) mirroring §11, with seed
-  data for **Black Hat Bash Ch.1–6** (the MVP scope, §13.1). Adding a 6th/7th
-  book is new rows, never a schema change (§2.3).
-- **`lib/safety.ts`** — frontend mirror of the safety substrate: the lab-CIDR
-  allowlist and `checkScope()` that produces the egress-denied interaction. The
-  real enforcement is server-side (tool-parameter allowlist + Cilium
-  default-deny); this is defense-in-depth, never the primary control (§8.4, §12).
-- **`lib/mentor.ts`** — the Mentor client contract. The model is **pinned to
-  `claude-opus-4-8`** (§8.1) and surfaced in the UI; the mock refuses to retarget
-  outside lab scope.
-- **`lib/lab.ts`** — lab-orchestration + oracle-grader client contract; a
-  deterministic in-browser mock streams book-accurate output and stamps exit
-  codes. `findTarget()` enforces scope before any "command" runs.
-
-## Safety posture (built in from the start, per §12 / §15)
-
-Every offensive atom carries a required **Defend** beat (detection/mitigation),
-the **ethics gate** gates the weaponization tier with jurisdiction-aware legal
-text, and out-of-scope targets are **denied** with a visible flash + `DENIED`
-stamp. No real hosts, credentials, or PII anywhere — only the fabricated ACME
-range (`kpeterson` / `mrogers` / `jtorres`, `172.16.10.0/24`, `10.1.0.0/24`).
-
-## What this slice is **not** (yet)
-
-The backend **API layer exists and is wired** (`app/api/*`), with all safety and
-grading enforcement server-side — but it is **mocked**: there is no live Claude
-API call yet (the mentor answers deterministically, pinned to `claude-opus-4-8`
-and one env var from going live), no real sandbox execution (the lab engine is a
-deterministic mock), and no K8s/Cilium/QEMU-KVM orchestration, auth/tenancy, or
-content-ingestion pipeline. Those are **contracts here, implementations next**.
-See `PROJECT_PROMPT.md` §13 for the MVP → v1 → Full plan. Next milestones: turn on
-the live mentor (`lib/server/mentor.ts`), and back `/api/lab/run` + `/api/grade`
-with the Go control-plane + sandboxed oracle harness.
 ```
 rangeforge/
-├─ app/                 # routes: dashboard, learn/[atomId], components, tokens
+├─ app/                 # rotalar: dashboard, learn/[atomId], components, tokens + api/*
 ├─ components/          # ui/ · layout/ · lesson/ · dashboard/ · skilltree/
-├─ lib/                 # content model + seed, safety, mentor, lab contracts
-└─ _design-reference/   # original Claude Design HTML (not compiled)
+├─ lib/                 # içerik modeli + seed · safety · mentor · lab kontratları
+└─ _design-reference/   # orijinal tasarım HTML dışa aktarımları (derlenmez)
 ```
+
+---
+
+## 🧭 Yol Haritası
+
+| Aşama | Durum | Kapsam |
+|---|:---:|---|
+| **Slice (bu repo)** | ✅ | Çalışır frontend + mock API · güvenlik/grading sunucu-taraflı kontrat |
+| **v1** | 🔜 | Canlı AI Mentor · `/api/lab/run` + `/api/grade` → Go control-plane + sandbox oracle harness |
+| **Full** | ⬜ | K8s / Cilium / QEMU-KVM orkestrasyonu · auth/tenancy · içerik-ingest hattı |
+
+> Şu an: backend katmanı **var ve bağlı** ama **mock** — canlı AI çağrısı, gerçek sandbox yürütme ve
+> orkestrasyon henüz yok. Bunlar burada **kontrat**, sırada **implementasyon.**
+
+---
+
+## 📜 Lisans
+
+Bu proje **tescilli (proprietary) yazılımdır** — **Tüm hakları saklıdır © 2026 Emirhan Kaplan.**
+
+> ⛔ Hak Sahibi'nin **önceden yazılı izni olmadan** bu yazılım (kaynak kod, tasarım, dokümantasyon dâhil)
+> **kullanılamaz, kopyalanamaz, değiştirilemez, dağıtılamaz, satılamaz veya paylaşılamaz.** Depoyu
+> görüntülemek/klonlamak hiçbir hak vermez. **5846 sayılı FSEK** ve uluslararası telif anlaşmalarıyla korunur.
+
+Tam metin: [`LICENSE`](./LICENSE)
+
+---
+
+<div align="center">
+
+**◆ RangeForge** · © 2026 [Emirhan Kaplan](https://github.com/emirhankaplan) · Tüm hakları saklıdır.
+
+</div>

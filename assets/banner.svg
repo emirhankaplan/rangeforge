@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 380" width="1280" height="380" font-family="'JetBrains Mono','SF Mono',ui-monospace,monospace">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0e1322"/>
+      <stop offset="60%" stop-color="#090c13"/>
+      <stop offset="100%" stop-color="#06080e"/>
+    </linearGradient>
+    <linearGradient id="title" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2bf0ae"/>
+      <stop offset="60%" stop-color="#3ad8ff"/>
+      <stop offset="100%" stop-color="#b488ff"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#2bf0ae" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#2bf0ae" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse">
+      <path d="M34 0H0V34" fill="none" stroke="#1b2233" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- background -->
+  <rect width="1280" height="380" rx="28" fill="url(#bg)"/>
+  <rect width="1280" height="380" rx="28" fill="url(#grid)" opacity="0.5"/>
+  <rect x="1" y="1" width="1278" height="378" rx="27" fill="none" stroke="#2bf0ae" stroke-opacity="0.22"/>
+
+  <!-- ===== left: forge diamond mark ===== -->
+  <g transform="translate(205,190)">
+    <ellipse cx="0" cy="0" rx="150" ry="150" fill="url(#halo)">
+      <animate attributeName="rx" values="130;155;130" dur="3.5s" repeatCount="indefinite"/>
+      <animate attributeName="ry" values="130;155;130" dur="3.5s" repeatCount="indefinite"/>
+    </ellipse>
+    <!-- expanding scan diamond -->
+    <path d="M0,-70 L70,0 L0,70 L-70,0 Z" fill="none" stroke="#2bf0ae" stroke-width="2">
+      <animate attributeName="opacity" values="0.8;0" dur="3s" repeatCount="indefinite"/>
+      <animateTransform attributeName="transform" type="scale" values="0.7;1.5" dur="3s" repeatCount="indefinite"/>
+    </path>
+    <!-- main diamond -->
+    <g filter="url(#glow)">
+      <path d="M0,-78 L78,0 L0,78 L-78,0 Z" fill="none" stroke="#2bf0ae" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M0,-44 L44,0 L0,44 L-44,0 Z" fill="#2bf0ae" fill-opacity="0.08" stroke="#3ad8ff" stroke-width="2"/>
+      <circle cx="0" cy="0" r="9" fill="#2bf0ae"/>
+    </g>
+  </g>
+
+  <!-- ===== right: wordmark + copy ===== -->
+  <g transform="translate(370,0)">
+    <text x="0" y="132" font-size="76" font-weight="800" letter-spacing="-2" fill="url(#title)"
+          font-family="Inter,'Segoe UI',system-ui,sans-serif">RangeForge</text>
+    <text x="4" y="168" font-size="17" fill="#a6b0c3">Learn-by-doing Offensive &amp; Defensive Security Academy</text>
+
+    <!-- terminal line -->
+    <g transform="translate(4,196)">
+      <rect x="-4" y="-22" width="710" height="42" rx="8" fill="#06080e" stroke="#283145"/>
+      <text x="12" y="5" font-size="15" fill="#687387">rangeforge:~$ <tspan fill="#3df58a">nuclei</tspan> <tspan fill="#e8edf7">-u 172.16.10.10 --scope lab</tspan></text>
+      <rect x="470" y="-9" width="10" height="18" fill="#2bf0ae">
+        <animate attributeName="opacity" values="1;0;1" dur="1.1s" repeatCount="indefinite"/>
+      </rect>
+      <rect x="606" y="-16" width="92" height="26" rx="13" fill="#0f2b22"/>
+      <text x="652" y="2" text-anchor="middle" font-size="13" font-weight="700" fill="#2bf0ae">✓ SCOPE</text>
+    </g>
+
+    <!-- tech pills -->
+    <g font-size="14" font-weight="600" fill="#e8edf7" font-family="Inter,'Segoe UI',system-ui,sans-serif">
+      <g transform="translate(4,244)">
+        <rect width="112" height="34" rx="17" fill="#10141f" stroke="#283145"/><text x="56" y="22" text-anchor="middle">Next.js 14</text>
+      </g>
+      <g transform="translate(124,244)">
+        <rect width="112" height="34" rx="17" fill="#10141f" stroke="#283145"/><text x="56" y="22" text-anchor="middle" fill="#39d6ff">TypeScript</text>
+      </g>
+      <g transform="translate(244,244)">
+        <rect width="104" height="34" rx="17" fill="#10141f" stroke="#283145"/><text x="52" y="22" text-anchor="middle">Tailwind</text>
+      </g>
+      <g transform="translate(356,244)">
+        <rect width="130" height="34" rx="17" fill="#10141f" stroke="#283145"/><text x="65" y="22" text-anchor="middle" fill="#b488ff">AI Mentor</text>
+      </g>
+      <g transform="translate(494,244)">
+        <rect width="118" height="34" rx="17" fill="#10141f" stroke="#283145"/><text x="59" y="22" text-anchor="middle" fill="#34d0c4">Defend-first</text>
+      </g>
+    </g>
+
+    <!-- feature chips -->
+    <g transform="translate(4,306)" font-family="Inter,'Segoe UI',system-ui,sans-serif">
+      <text x="0" y="18" font-size="26" font-weight="800" fill="#2bf0ae">7<tspan font-size="14" font-weight="600" fill="#687387"> öğrenme yolu</tspan></text>
+      <text x="180" y="18" font-size="26" font-weight="800" fill="#3ad8ff">Lab<tspan font-size="14" font-weight="600" fill="#687387"> · ağ-izole</tspan></text>
+      <text x="360" y="18" font-size="26" font-weight="800" fill="#ffb454">CTF<tspan font-size="14" font-weight="600" fill="#687387"> · SHA-256</tspan></text>
+      <text x="520" y="18" font-size="26" font-weight="800" fill="#b488ff">FSRS<tspan font-size="14" font-weight="600" fill="#687387"> · tekrar</tspan></text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,64 @@
+RangeForge — Tescilli Yazılım Lisansı / Proprietary Software License
+====================================================================
+
+Telif Hakkı © 2026 Emirhan Kaplan. Tüm Hakları Saklıdır.
+Copyright © 2026 Emirhan Kaplan. All Rights Reserved.
+
+--------------------------------------------------------------------
+TÜRKÇE
+--------------------------------------------------------------------
+
+Bu yazılım, kaynak kodu, tasarımı, dokümantasyonu ve tüm ilgili materyaller
+(topluca "Yazılım"), Emirhan Kaplan'a ("Hak Sahibi") ait özel (proprietary) ve
+gizli fikri mülkiyettir.
+
+1. HİÇBİR İZİN VERİLMEZ. Hak Sahibi'nin önceden alınmış açık ve YAZILI izni
+   olmaksızın, Yazılımın tamamının veya bir kısmının; herhangi bir biçimde ya da
+   yöntemle kullanılması, kopyalanması, çoğaltılması, değiştirilmesi, uyarlanması,
+   çevrilmesi, yayımlanması, dağıtılması, alt lisanslanması, satılması, kiralanması
+   veya türev çalışmalarının oluşturulması KESİNLİKLE YASAKTIR.
+
+2. GÖRÜNTÜLEME HAK VERMEZ. Bu depoyu (repository) görüntülemek, klonlamak veya
+   ona erişim sağlamak, yukarıdaki haklardan hiçbirini vermez ve herhangi bir
+   lisans doğurmaz.
+
+3. YASAL KORUMA. Yazılım, 5846 sayılı Fikir ve Sanat Eserleri Kanunu ile
+   uluslararası telif hakkı anlaşmaları kapsamında korunmaktadır. İzinsiz
+   kullanım, kopyalama, dağıtım veya ifşa; hukuki ve cezai yaptırımlara yol
+   açabilir ve Hak Sahibi tüm yasal haklarını saklı tutar.
+
+4. GARANTİ YOKTUR. Yazılım "OLDUĞU GİBİ" sunulmaktadır; açık veya zımni hiçbir
+   garanti verilmez. Hak Sahibi, Yazılımın kullanımından doğabilecek hiçbir
+   zarardan sorumlu tutulamaz.
+
+Lisans ve kullanım talepleri için iletişim:
+Emirhan Kaplan — https://github.com/emirhankaplan
+
+--------------------------------------------------------------------
+ENGLISH
+--------------------------------------------------------------------
+
+This software, its source code, design, documentation and all related materials
+(collectively, the "Software") are the proprietary and confidential intellectual
+property of Emirhan Kaplan (the "Author").
+
+1. NO PERMISSION IS GRANTED. Without the prior express WRITTEN permission of the
+   Author, no part of the Software may be used, copied, reproduced, modified,
+   adapted, translated, published, distributed, sublicensed, sold, rented, or
+   used to create derivative works, in whole or in part, in any form or by any
+   means. This is STRICTLY PROHIBITED.
+
+2. VIEWING GRANTS NO RIGHTS. Viewing, cloning, or otherwise accessing this
+   repository does not grant any license or rights whatsoever.
+
+3. LEGAL PROTECTION. The Software is protected under the Turkish Law No. 5846 on
+   Intellectual and Artistic Works and international copyright treaties.
+   Unauthorized use, copying, distribution, or disclosure may result in civil and
+   criminal liability. The Author reserves all rights.
+
+4. NO WARRANTY. The Software is provided "AS IS", without warranty of any kind,
+   express or implied. The Author shall not be liable for any claim, damages, or
+   other liability arising from or in connection with the Software.
+
+For licensing inquiries, contact:
+Emirhan Kaplan — https://github.com/emirhankaplan
