@@ -163,8 +163,8 @@ sequenceDiagram
     autonumber
     participant U as 🖥️ Öğrenci
     participant API as ⚙️ /api/lab/run
-    participant S as 🔒 checkScope()
-    U->>API: komut · nuclei -u &lt;hedef&gt;
+    participant S as 🔒 checkScope
+    U->>API: nuclei -u hedef-ip
     API->>S: hedef CIDR allowlist'te mi?
     alt kapsam içinde · 172.16.10.0/24
         S-->>API: ✓ izinli

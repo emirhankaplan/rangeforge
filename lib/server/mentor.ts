@@ -5,27 +5,27 @@ import { getAtom } from "@/lib/content";
 
 /* ════════════════════════════════════════════════════════════════════
    RangeForge — server-side AI Mentor (PROJECT_PROMPT §8).
-   CURRENTLY MOCKED (no Claude API call yet, by request). The three-layer
+   CURRENTLY MOCKED (no live LLM API call yet, by request). The three-layer
    refusal stack (§8.4) still runs HERE, server-side, so the mentor cannot
    retarget outside the lab CIDRs even under prompt injection — that is the
    load-bearing safety control and is independent of the model backend.
 
-   ── To enable the live mentor later (pinned to claude-opus-4-8, §8.1) ──
-   Re-add `@anthropic-ai/sdk`, set ANTHROPIC_API_KEY, and replace the mock
+   ── To enable the live mentor later (pinned LLM model, §8.1) ──
+   Re-add your LLM provider SDK, set MENTOR_API_KEY, and replace the mock
    block with:
 
-     const client = new Anthropic();
+     const client = new LLMClient();
      const msg = await client.messages.create({
-       model: MENTOR_MODEL,                 // "claude-opus-4-8"
+       model: MENTOR_MODEL,                 // set your LLM model id
        max_tokens: 1024,
-       thinking: { type: "adaptive" },      // no budget_tokens (400 on Opus 4.8)
+       thinking: { type: "adaptive" },      // per your provider's constraints
        output_config: { effort: "high" },   // "xhigh" for hard code-diagnosis
        system: [
          { type: "text", text: SAFETY_SYSTEM, cache_control: { type: "ephemeral" } },
          { type: "text", text: atomContextPrefix(atomId) },
        ],
        messages: [{ role: "user", content: userPrompt }],
-       // NO temperature/top_p/top_k and NO assistant prefill — all 400 on Opus 4.8.
+       // Follow your provider's parameter constraints.
      });
      // then postFilter() the text before returning (§8.4 layer 2).
    ════════════════════════════════════════════════════════════════════ */

@@ -5,7 +5,7 @@ import { useEffect } from "react";
 /**
  * Global scroll-reveal engine — mounts once per page and adds `.in` to every
  * `.reveal` element as it enters the viewport, with a hard fallback so content
- * is never left invisible. Ports the engine from the Claude Design exports.
+ * is never left invisible. Ports the engine from the design exports.
  */
 export function Reveals({ stagger = true }: { stagger?: boolean }) {
   useEffect(() => {

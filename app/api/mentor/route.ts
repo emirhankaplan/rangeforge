@@ -4,7 +4,7 @@ import { HINT_LADDER, type HintRung } from "@/lib/mentor";
 
 /* POST /api/mentor  { atomId, rung, editorBuffer?, terminalTail? }
    Returns the mentor message. The §8.4 refusal stack runs server-side; the
-   model is pinned to claude-opus-4-8 but currently answers from the mock. */
+   model is a pinned LLM but currently answers from the mock. */
 export async function POST(req: Request) {
   let body: { atomId?: unknown; rung?: unknown; editorBuffer?: unknown; terminalTail?: unknown };
   try {

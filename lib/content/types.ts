@@ -73,7 +73,7 @@ export interface Atom {
   triple?: ArtifactTriple;
   oracleSpec: OracleSpec | null; // null for rubric_only
   targetBindingId?: string;
-  /** Claude-authored "why" */
+  /** curated "why" */
   explainer: string;
   /** REQUIRED on offensive atoms — seeds the Path G mirror (§4.7, §5.1) */
   mitigationNote?: string;

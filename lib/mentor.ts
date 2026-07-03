@@ -1,7 +1,7 @@
 /* ════════════════════════════════════════════════════════════════════
    RangeForge — AI Mentor client interface (PROJECT_PROMPT §8).
-   The production mentor runs server-side on the Claude Messages API, pinned
-   to claude-opus-4-8 (§8.1, hard requirement — no silent downgrade), with
+   The production mentor runs server-side on an LLM Messages API, pinned
+   to a fixed model (§8.1, hard requirement — no silent downgrade), with
    adaptive thinking, prompt caching of the safety prefix, and the
    server-side tool-parameter allowlist (§8.4). This client is the typed
    contract + a deterministic mock for the frontend slice.
@@ -10,7 +10,7 @@
 import { checkScope, findTarget } from "./safety";
 
 /** Pinned per §8.1 — surfaced in the UI so the pin is visible, not implied. */
-export const MENTOR_MODEL = "claude-opus-4-8" as const;
+export const MENTOR_MODEL = "ai-mentor" as const;
 
 export type HintRung = "nudge" | "concept" | "partial" | "spoiler";
 
@@ -50,7 +50,7 @@ const NUCLEI_HINTS: Record<HintRung, string> = {
 
 /**
  * Mock of a mentor turn. In production this POSTs to /api/mentor which calls
- * the Claude API with the pinned model and the cached safety prompt; the
+ * the LLM API with the pinned model and the cached safety prompt; the
  * server validates any tool-call target against the lab CIDRs first.
  */
 export async function askMentor(

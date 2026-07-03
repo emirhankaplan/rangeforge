@@ -1,6 +1,6 @@
 import type { Config } from "tailwindcss";
 
-// Mirrors the inline tailwind.config from the Claude Design exports
+// Mirrors the inline tailwind.config from the design exports
 // (RangeForge/tokens.html · components.html · lesson-lab.html) so the
 // arbitrary-value utility classes from the mockups resolve identically.
 const config: Config = {

@@ -212,7 +212,7 @@ function Footer() {
         <span style={{ color: "var(--accent-primary-dim)" }}>◆ RangeForge</span>
         <span>cyber-noir v2</span>
         <span>·</span>
-        <span>mentor pinned: claude-opus-4-8</span>
+        <span>mentor: AI Mentor (LLM)</span>
         <span>·</span>
         <span>no egress</span>
       </div>

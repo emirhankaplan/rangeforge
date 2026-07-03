@@ -8,7 +8,7 @@ export async function GET() {
   return NextResponse.json({
     status: "ok",
     service: "rangeforge-api",
-    mentor: { model: MENTOR_MODEL, live: false, note: "mocked — live Claude API not wired yet" },
+    mentor: { model: MENTOR_MODEL, live: false, note: "mocked — live LLM API not wired yet" },
     labCidrs: LAB_CIDRS,
     content: learnerStats(),
   });
